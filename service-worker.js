@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pos-v2111-cache';
+const CACHE_NAME = 'pos-v20260904-display-cache'; 
 const ASSETS = [
   './',
   './index.html',
@@ -16,21 +16,28 @@ const ASSETS = [
   './js/core/store.js',
   './js/core/storage.js',
   './js/core/utils.js',
+  './js/core/store-config.js',
   './js/pages/pos-page.js',
   './js/pages/orders-page.js',
   './js/pages/reports-page.js',
-  './js/pages/import-page.js',
   './js/pages/products-page.js',
   './js/pages/settings-page.js',
+  './js/pages/online-order-page.js',
   './js/modules/cart-service.js',
   './js/modules/order-service.js',
   './js/modules/report-session.js',
   './js/modules/drag-sort.js',
   './js/modules/product-category-manager.js',
   './js/modules/product-module-manager.js',
+  './js/modules/print-service.js',
+  './js/modules/print-bridge.js',
+  './js/modules/realtime-order-service.js',
+  './js/modules/google-backup-service.js',
   './assets/icon-192.png',
   './assets/icon-512.png'
 ];
+
+
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
@@ -46,14 +53,21 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== location.origin) return;
+  if (url.hostname === '127.0.0.1' || url.hostname === 'localhost') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
+    fetch(event.request).then((response) => {
+      // 只快取完整、同源、200 的回應，避免 206 partial / opaque 讓 cache.put 拋錯
+      if (response && response.status === 200 && response.type === 'basic') {
         const clone = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
-        return response;
-      }).catch(() => caches.match('./index.html'));
+        caches.open(CACHE_NAME).then(cache => {
+          cache.put(event.request, clone).catch(() => {});
+        });
+      }
+      return response;
+    }).catch(() => {
+      return caches.match(event.request).then(cached => cached || caches.match('./index.html'));
     })
   );
 });

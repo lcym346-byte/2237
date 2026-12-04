@@ -1,8 +1,8 @@
 /* 中文備註：styles/layout.css，此樣式檔已加入中文說明，方便後續維護。 */
-#app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
-.sidebar{background:#0f172a;color:#fff;padding:24px;display:flex;flex-direction:column;gap:12px}
-.brand{font-size:20px;font-weight:800;margin-bottom:8px}
-.nav-btn{background:rgba(255,255,255,.08);color:#fff;text-align:left}
+#app{display:flex;flex-direction:column;min-height:100vh}
+.sidebar{background:#0f172a;color:#fff;padding:6px 10px;display:flex;flex-direction:row;flex-wrap:wrap;gap:4px;align-items:center}
+.brand{font-size:13px;font-weight:800;margin-right:auto}
+.nav-btn{background:#1e293b;color:#fff;text-align:center;padding:6px 12px;font-size:20px;border-radius:8px}
 .nav-btn.active,.nav-btn:hover{background:#1d4ed8}
 .main{padding:24px}
 .view{display:none}
@@ -12,7 +12,8 @@
 .content-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
 .content-grid.one{grid-template-columns:1fr}
 .content-grid.two{grid-template-columns:1fr 1fr}
-.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 8px 30px rgba(15,23,42,.06)}
+/* 舊款 POS 機優化：移除卡片陰影，改用 1px 實線邊框 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:none}
 .row{display:flex;align-items:center}
 .row.between{justify-content:space-between}
 .row.gap{gap:12px}
@@ -27,22 +28,26 @@
 .list-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px}
 .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:999}
 .modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.45)}
-.modal-dialog{position:relative;background:#fff;border-radius:24px;padding:20px;max-width:720px;width:min(92vw,720px);max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(15,23,42,.2)}
+/* 舊款 POS 機優化：移除彈窗超大陰影，改用 1px 實線邊框 */
+.modal-dialog{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;max-width:720px;width:min(92vw,720px);max-height:88vh;overflow:auto;box-shadow:none}
 .modal-dialog.wide{max-width:860px;width:min(94vw,860px)}
 .small-btn{padding:10px 12px;border-radius:12px}
 .toolbar{margin-bottom:16px}
 .hidden-mobile{display:block}
 @media (max-width:1280px){.responsive-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:1024px){
-  #app{grid-template-columns:1fr}
-  .sidebar{position:sticky;top:0;z-index:10;flex-direction:row;flex-wrap:wrap;padding:14px}
-  .brand{width:100%}
+@media (max-width:1180px){
+  #app{grid-template-columns:1fr !important}
+  .sidebar{position:sticky;top:0;z-index:10;flex-direction:row;flex-wrap:wrap;padding:6px 10px;gap:4px}
+  .brand{display:none}
+  .sidebar button.nav-btn{padding:6px 10px !important}
   .content-grid,.content-grid.two,.grid2{grid-template-columns:1fr}
-  .main{padding:16px}
+  .main{padding:10px}
 }
+
 @media (max-width:768px){
   .responsive-filters{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
   .responsive-filters{grid-template-columns:1fr}
 }
+

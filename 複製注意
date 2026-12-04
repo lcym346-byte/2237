@@ -1,0 +1,12 @@
+js/core/store-config.js，把三行改成
+
+export const STORE_CONFIG = {
+  storeId:   'store002',     // 改這行
+  storeName: '測試店2',       // 改這行（顯示名稱，可自訂門市名）
+  storeCode: 'store002',     // 改這行
+  lockFromUrl: true
+};
+js/pages/online-order-page.js
+function getStoreName(){
+  return '花蓮和平店';  //線上點餐店名顯示這裡修改
+}
